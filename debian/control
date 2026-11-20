@@ -1,0 +1,33 @@
+Source: hyprlauncher
+Section: x11
+Maintainer: Parrot Dev Team <team@parrotsec.org>
+Uploaders: Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ hyprwire-scanner,
+ libcairo2-dev,
+ libdrm-dev,
+ libhyprlang-dev,
+ libhyprtoolkit-dev,
+ libhyprutils-dev (>= 0.14.1),
+ libhyprwire-dev,
+ libicu-dev,
+ libfontconfig-dev,
+ libpixman-1-dev,
+ libqalculate-dev,
+ libxkbcommon-dev,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/hyprwm/hyprlauncher
+Vcs-Browser: https://gitlab.com/parrotsec/packages/hyprlauncher
+Vcs-Git: https://gitlab.com/parrotsec/packages/hyprlauncher.git
+
+Package: hyprlauncher
+Priority: optional
+Architecture: any
+Recommends:
+ wl-clipboard,
+Description: Multipurpose launcher for Hyprland
+ A fast, versatile Hyprland launcher with multiple providers, instant daemon
+ startup, fuzzy search, entry caching, and support for custom entry lists.

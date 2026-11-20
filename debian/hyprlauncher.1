@@ -1,0 +1,189 @@
+.TH HYPRLAUNCHER 1 "" "" "Hyprlauncher Manual"
+.SH NAME
+hyprlauncher \- multipurpose launcher and picker for Hyprland
+.SH SYNOPSIS
+.B hyprlauncher
+[\fIoptions\fR]
+.SH DESCRIPTION
+\fBhyprlauncher\fR is a fast, simple and versatile launcher / picker for
+Hyprland, providing several finder modules (desktop applications, math,
+unicode characters and fonts).
+.PP
+Hyprlauncher always runs as a daemon. The first invocation spawns a daemon
+that listens for requests; subsequent invocations send a request to the
+running daemon, which opens the launcher window. To use it, bind
+\fBhyprlauncher\fR to a key in your Hyprland configuration.
+
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-daemon
+Start the daemon without opening the window on the first launch.
+
+.TP
+.BR \-o ", " \-\-options " \fI\(dqa,b,c\(dq\fR"
+Pass an explicit comma\-separated option array to Hyprlauncher.
+
+.TP
+.BR \-m ", " \-\-dmenu
+Provide an option list via standard input in dmenu style (newline\-separated).
+
+.TP
+.BR \-f ", " \-\-finder " \fIname\fR"
+Use the specified finder for this invocation instead of the configured
+default. \fIname\fR is one of \fBdesktop\fR, \fBmath\fR, \fBunicode\fR or
+\fBfont\fR. See \fBFINDERS\fR.
+
+.TP
+.BR \-t ", " \-\-toggle
+Toggle the window visibility instead of always opening it.
+
+.TP
+.BR \-h ", " \-\-help
+Display the help menu and exit.
+
+.TP
+.BR \-v ", " \-\-version
+Print version information and exit.
+
+.TP
+.B \-\-quiet
+Disable all logging.
+
+.TP
+.B \-\-verbose
+Enable verbose logging.
+
+.SH FINDERS
+Finders are the modules that produce search results. The finder used when
+the launcher opens is set by \fBdefault_finder\fR (default: \fBdesktop\fR)
+or by \fB\-\-finder\fR. Typing a finder's prefix as the first character of
+the query switches to that finder. Prefixes can only be one character.
+.TP
+.B desktop
+Search and launch desktop applications. Default prefix: none.
+.TP
+.B math
+Evaluate mathematical expressions. Default prefix: \fB=\fR
+.TP
+.B unicode
+Search and pick unicode characters. Default prefix: \fB.\fR
+.TP
+.B font
+Search and pick fonts. Default prefix: \fB\(aq\fR
+
+.SH INPUT FORMAT
+When using \fB\-\-dmenu\fR, hyprlauncher expects a list of options on
+\fIstdin\fR, each separated by a newline.
+
+.SH CONFIGURATION
+Hyprlauncher reads its configuration from
+\fI~/.config/hypr/hyprlauncher.conf\fR. Its appearance follows your
+hyprtoolkit theme.
+.SS general
+.TP
+.BR grab_focus " (bool, default: true)"
+Whether to force a full keyboard focus grab.
+.SS cache
+.TP
+.BR enabled " (bool, default: true)"
+Whether modules keep a cache of often used entries. This history is stored
+on disk, in plain text, in \fI~/.local/share/hyprlauncher\fR.
+.SS finders
+.TP
+.BR default_finder " (string, default: desktop)"
+The default finder used.
+.TP
+.BR desktop_prefix " (string, default: empty)"
+Prefix for the desktop finder.
+.TP
+.BR unicode_prefix " (string, default: .)"
+Prefix for the unicode finder.
+.TP
+.BR math_prefix " (string, default: =)"
+Prefix for the math finder.
+.TP
+.BR font_prefix " (string, default: \(aq)"
+Prefix for the font finder.
+.TP
+.BR desktop_launch_prefix " (string, default: empty)"
+Command prepended when launching each desktop app, e.g.
+\fBuwsm app \-\-\fR.
+.TP
+.BR desktop_icons " (bool, default: true)"
+Whether to show desktop icons in the results.
+.SS ui
+.TP
+.BR window_size " (vec2, default: 400 260)"
+The size of the launcher window.
+.PP
+Example:
+.PP
+.RS
+.nf
+general {
+    grab_focus = true
+}
+
+finders {
+    default_finder = desktop
+    math_prefix = =
+    desktop_launch_prefix = uwsm app \-\-
+}
+
+ui {
+    window_size = 400 260
+}
+.fi
+.RE
+
+.SH FILES
+.TP
+.I ~/.config/hypr/hyprlauncher.conf
+User configuration file.
+.TP
+.I ~/.local/share/hyprlauncher
+Entry cache (plain text), used when \fBcache:enabled\fR is true.
+
+.SH EXIT STATUS
+Returns 0 on success, nonzero on error.
+
+.SH EXAMPLES
+.TP
+Start the daemon without opening the window:
+.nf
+    hyprlauncher \-\-daemon
+.fi
+
+.TP
+Toggle the launcher (useful for a keybind):
+.nf
+    hyprlauncher \-\-toggle
+.fi
+
+.TP
+Open directly in the math finder:
+.nf
+    hyprlauncher \-\-finder math
+.fi
+
+.TP
+Pass an explicit options array:
+.nf
+    hyprlauncher \-\-options "terminal,editor,browser"
+.fi
+
+.TP
+Use dmenu\-style input:
+.nf
+    printf "A\\nB\\nC\\n" | hyprlauncher \-\-dmenu
+.fi
+
+.SH AUTHOR
+Generated from \fBhyprlauncher \-h\fR and the Hyprland wiki.
+
+.SH SEE ALSO
+.BR hyprland (1)
+.PP
+Hyprlauncher wiki page:
+.UR https://wiki.hypr.land/Hypr\-Ecosystem/hyprlauncher/
+.UE
