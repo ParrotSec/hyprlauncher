@@ -26,6 +26,9 @@ Vcs-Git: https://gitlab.com/parrotsec/packages/hyprlauncher.git
 Package: hyprlauncher
 Priority: optional
 Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
 Recommends:
  wl-clipboard,
 Description: Multipurpose launcher for Hyprland
