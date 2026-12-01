@@ -9,7 +9,7 @@ Build-Depends:
  libcairo2-dev,
  libdrm-dev,
  libhyprlang-dev,
- libhyprtoolkit-dev,
+ libhyprtoolkit-dev (>= 0.6.0),
  libhyprutils-dev (>= 0.14.1),
  libhyprwire-dev,
  libicu-dev,
